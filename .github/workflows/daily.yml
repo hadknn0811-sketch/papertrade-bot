@@ -1,8 +1,8 @@
 name: 紙上トレード日報
 
 on:
-  schedule:
-    - cron: "0 8 * * 1-5"
+  #schedule:
+  # - cron: "0 8 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
