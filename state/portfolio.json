@@ -1,0 +1,35 @@
+{
+  "cash": 3000000.0,
+  "initial_cash": 3000000.0,
+  "positions": {},
+  "pending_orders": [
+    {
+      "ticker": "7203",
+      "side": "BUY",
+      "reason": "上昇トレンド（短期MA 3,397 > 長期MA 3,137）"
+    },
+    {
+      "ticker": "6758",
+      "side": "BUY",
+      "reason": "上昇トレンド（短期MA 4,285 > 長期MA 3,981）"
+    },
+    {
+      "ticker": "8058",
+      "side": "BUY",
+      "reason": "上昇トレンド（短期MA 5,200 > 長期MA 4,920）"
+    },
+    {
+      "ticker": "7974",
+      "side": "BUY",
+      "reason": "上昇トレンド（短期MA 8,725 > 長期MA 8,477）"
+    },
+    {
+      "ticker": "4502",
+      "side": "BUY",
+      "reason": "上昇トレンド（短期MA 7,022 > 長期MA 6,274）"
+    }
+  ],
+  "last_run_date": "2026-12-09",
+  "start_date": "2026-12-09",
+  "benchmark_start": 408.5
+}
