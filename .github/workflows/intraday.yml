@@ -2,7 +2,7 @@ name: 紙上デイトレ
 
 on:
   schedule:
-    - cron: "*/15 0-6 * * 1-5"
+        - cron: "7,22,37,52 0-6 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
