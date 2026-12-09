@@ -33,6 +33,39 @@ strategy:
   long_window: 75          # 長期移動平均（日）
   stop_loss_pct: 0.08      # 買値から8%下落で損切り
 
+# ===== デイトレ版（intraday.py）=====
+# 場中15分ごとに5分足でチェック。ポジションは毎日すべて決済（持ち越しなし）
+intraday:
+  initial_cash: 1000000      # 元手100万円
+  tickers:                   # 100株でも元手に収まりやすい銘柄。高すぎる銘柄は自動で見送り
+    - "8306"   # 三菱UFJ
+    - "8411"   # みずほ
+    - "8316"   # 三井住友FG
+    - "9432"   # NTT
+    - "7203"   # トヨタ
+    - "7201"   # 日産
+    - "5401"   # 日本製鉄
+    - "4502"   # 武田薬品
+    - "8058"   # 三菱商事
+    - "9434"   # ソフトバンク
+  benchmark: "1306"
+  lot_size: 100
+  max_positions: 3           # 同時に持つのは3銘柄まで
+  max_position_pct: 0.33     # 1銘柄に使うのは資産の33%まで
+  slippage_bps: 5            # 0.05% 不利に約定したとみなす
+  ema_fast: 9                # 5分足の短期EMA
+  ema_slow: 26               # 5分足の長期EMA
+  cross_lookback_bars: 3     # 直近3本（15分）以内のゴールデンクロスだけ買う
+  min_bars_today: 3          # 寄付き直後の15分は様子見
+  stop_loss_pct: 0.01        # -1%で損切り
+  take_profit_pct: 0.02      # +2%で利確
+  max_entries_per_ticker: 2  # 同じ銘柄は1日2回まで
+  entry_windows:             # 新規に買う時間帯
+    - ["09:15", "11:25"]
+    - ["12:35", "14:30"]
+  force_close: "15:10"       # これ以降は全部決済
+  summary_after: "15:30"     # これ以降の最初の実行でまとめを投稿
+
 # Claude
 claude:
   model: "claude-sonnet-5-5"
