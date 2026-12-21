@@ -2,11 +2,11 @@
   "initial_cash": 1000000.0,
   "cash": 1000000.0,
   "start_date": "2026-12-09",
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "day_start_equity": 1000000.0,
   "positions": {},
   "trades_today": [],
   "entries_today": {},
-  "summary_posted": true,
-  "days": 7
+  "summary_posted": false,
+  "days": 8
 }
