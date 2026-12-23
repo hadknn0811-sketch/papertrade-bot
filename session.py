@@ -81,6 +81,26 @@ def main() -> int:
             print(f"[WARN] 開始通知の送信に失敗: {e}")
     sleep_until(start)
 
+    # その日の流れに合わせて監視銘柄を選ぶ（同じ場で選定済みならやり直さない）
+    try:
+        import json
+        import yaml
+        import screen
+
+        sess_key = "am" if start.hour < 12 else "pm"
+        w = json.loads(screen.WATCH.read_text(encoding="utf-8")) if screen.WATCH.exists() else {}
+        if w.get("date") == str(start.date()) and w.get("session") == sess_key:
+            print(f"[SCREEN] {sess_key} は選定済み：{w.get('tickers')}")
+        else:
+            with open(intraday.BASE / "config.yaml", encoding="utf-8") as f:
+                cfg = yaml.safe_load(f)["intraday"]
+            codes, text = screen.select(sess_key, now(), cfg, demo=a.demo)
+            print(text)
+            if not a.dry_run:
+                intraday.report.post_slack(text)
+    except Exception:
+        traceback.print_exc()  # 選定に失敗しても、設定の銘柄リストで監視を続ける
+
     nxt = start
     while now() <= end:
         t = now()

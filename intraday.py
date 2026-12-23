@@ -40,9 +40,20 @@ TRADE_COLS = ["date", "time", "ticker", "side", "shares", "price", "entry_time",
 DAILY_COLS = ["date", "trades", "wins", "pnl", "equity"]
 
 NAMES = {
-    "8306": "三菱UFJ", "8411": "みずほ", "8316": "三井住友FG", "9432": "NTT", "7203": "トヨタ",
-    "7201": "日産", "5401": "日本製鉄", "4502": "武田薬品", "8058": "三菱商事", "9434": "ソフトバンク",
-    "6758": "ソニーG", "9984": "ソフトバンクG", "1306": "TOPIX ETF",
+    "8306": "三菱UFJ", "8316": "三井住友FG", "8411": "みずほ", "8308": "りそなHD", "8309": "三井住友トラスト",
+    "7182": "ゆうちょ銀", "8591": "オリックス", "8604": "野村HD", "8601": "大和証券G", "8750": "第一生命HD",
+    "8766": "東京海上HD", "8725": "MS&AD", "6178": "日本郵政",
+    "9432": "NTT", "9433": "KDDI", "9434": "ソフトバンク", "9984": "ソフトバンクG", "4689": "LINEヤフー", "4755": "楽天G",
+    "7203": "トヨタ", "7267": "ホンダ", "7201": "日産", "7270": "SUBARU", "7261": "マツダ", "7211": "三菱自", "6902": "デンソー",
+    "8058": "三菱商事", "8031": "三井物産", "8001": "伊藤忠", "8002": "丸紅", "8053": "住友商事",
+    "5401": "日本製鉄", "5411": "JFE", "4005": "住友化学", "4188": "三菱ケミG", "3407": "旭化成", "5020": "ENEOS", "1605": "INPEX",
+    "6501": "日立", "6503": "三菱電機", "6701": "NEC", "6702": "富士通", "6752": "パナソニック", "6758": "ソニーG",
+    "6723": "ルネサス", "6981": "村田製作所", "7751": "キヤノン", "6098": "リクルート",
+    "7011": "三菱重工", "7012": "川崎重工", "7013": "IHI",
+    "9101": "日本郵船", "9104": "商船三井", "9107": "川崎汽船", "9020": "JR東日本", "9022": "JR東海",
+    "9501": "東京電力", "9503": "関西電力", "8801": "三井不動産", "8802": "三菱地所", "1928": "積水ハウス",
+    "4502": "武田薬品", "4503": "アステラス", "4568": "第一三共", "2914": "JT", "3382": "セブン&アイ", "8267": "イオン",
+    "2802": "味の素", "4452": "花王", "1306": "TOPIX ETF",
 }
 
 
@@ -65,18 +76,24 @@ def fetch_5m(tickers: list[str], now: datetime, demo: bool) -> dict[str, pd.Data
         return _demo_5m(tickers, now)
     import yfinance as yf
 
+    # まとめて1回で取得（銘柄ごとに取りに行くとYahoo側で制限されやすい）
+    try:
+        raw = yf.download([f"{c}.T" for c in tickers], period="5d", interval="5m", group_by="ticker",
+                          auto_adjust=False, threads=True, progress=False)
+    except Exception as e:
+        print(f"[WARN] 5分足の取得失敗 {e}")
+        return {}
     out = {}
     for c in tickers:
         try:
-            h = yf.Ticker(f"{c}.T").history(period="5d", interval="5m", auto_adjust=False)
-        except Exception as e:
-            print(f"[WARN] {c}: 取得失敗 {e}")
+            h = raw[f"{c}.T"][["Open", "High", "Low", "Close", "Volume"]].dropna()
+        except KeyError:
             continue
-        if h is None or h.empty:
+        if h.empty:
             continue
-        h = h[["Open", "High", "Low", "Close", "Volume"]].dropna()
         idx = pd.DatetimeIndex(h.index)
         idx = idx.tz_localize("UTC") if idx.tz is None else idx
+        h = h.copy()
         h.index = idx.tz_convert(JST)
         out[c] = h[h.index <= now]
     return out
@@ -168,7 +185,11 @@ def run(args) -> int:
     slip = cfg["slippage_bps"] / 10000
 
     s = load_state(cfg)
-    hist = fetch_5m(cfg["tickers"] + [cfg["benchmark"]], now, args.demo)
+    import screen  # 循環importを避けるためここで読み込む
+
+    watch = screen.load_today(today) or [str(t) for t in cfg["tickers"]]
+    tickers = list(dict.fromkeys(watch + list(s["positions"])))  # 保有中は監視外でも決済まで追う
+    hist = fetch_5m(tickers + [cfg["benchmark"]], now, args.demo)
     bench = hist.pop(cfg["benchmark"], None)
     if not any(len(df[df.index.date == today]) for df in hist.values()):
         print(f"[SKIP] {today} {clock:%H:%M} 当日の5分足なし（場が開く前・休場日）")
