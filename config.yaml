@@ -55,7 +55,7 @@ intraday:
   slippage_bps: 5            # 0.05% 不利に約定したとみなす
   ema_fast: 9                # 5分足の短期EMA
   ema_slow: 26               # 5分足の長期EMA
-  cross_lookback_bars: 6     # 直近3本（15分）以内のゴールデンクロスだけ買う
+  cross_lookback_bars: 6     # 直近6本（30分）以内のゴールデンクロスだけ買う
   min_bars_today: 3          # 寄付き直後の15分は様子見
   stop_loss_pct: 0.01        # -1%で損切り
   take_profit_pct: 0.02      # +2%で利確

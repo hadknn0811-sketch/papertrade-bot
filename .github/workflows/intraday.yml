@@ -1,12 +1,25 @@
 name: 紙上デイトレ
 
+# 常駐型：起動したら、その場が終わるまで中で5分ごとにチェックし続ける。
+# GitHubの定期実行は数時間遅れることがあるため、早朝から何度も起動を仕掛けておく
+# （早く届いた回は場が開くまで待つ）。前場が終わったら、後場の実行を自分で起動する（リレー）。
+# 同時に動くのは1つだけ（concurrency）なので、重なっても二重売買にはならない。
 on:
   schedule:
-        - cron: "7,22,37,52 0-6 * * 1-5"
+    - cron: "47 20 * * 0-4"   # 5:47 JST（月〜金）
+    - cron: "47 21 * * 0-4"   # 6:47
+    - cron: "47 22 * * 0-4"   # 7:47
+    - cron: "47 23 * * 0-4"   # 8:47
+    - cron: "47 0 * * 1-5"    # 9:47
+    - cron: "47 1 * * 1-5"    # 10:47
+    - cron: "17 3 * * 1-5"    # 12:17
+    - cron: "47 3 * * 1-5"    # 12:47
+    - cron: "17 4 * * 1-5"    # 13:17
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  actions: write          # 後場へのリレー（自分自身の起動）に必要
 
 concurrency:
   group: papertrade
@@ -15,25 +28,31 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: 紙上デイトレ実行
+      - name: 紙上デイトレ（常駐）
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-        run: python intraday.py
-      - name: 状態を保存（コミット）
         run: |
           git config user.name "papertrade-bot"
           git config user.email "papertrade-bot@users.noreply.github.com"
-          git add state/
-          if ! git diff --cached --quiet; then
-            git commit -m "intraday: $(TZ=Asia/Tokyo date +%Y-%m-%d_%H:%M)"
-            git pull --rebase
-            git push
+          python -u session.py
+      - name: 後場へリレー（前場が終わった回だけ）
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HM=$(TZ=Asia/Tokyo date +%H%M)
+          DOW=$(TZ=Asia/Tokyo date +%u)
+          if [ "$DOW" -le 5 ] && [ "$HM" -ge 1100 ] && [ "$HM" -lt 1230 ]; then
+            gh workflow run intraday.yml --ref main && echo "後場の実行を起動しました"
+          else
+            echo "リレー不要（$HM）"
           fi

@@ -178,14 +178,27 @@ def run(args) -> int:
 
     # 新しい日の初期化
     if s["date"] != str(today):
-        s.update({"date": str(today), "trades_today": [], "entries_today": {}, "summary_posted": False,
+        s.update({"date": str(today), "trades_today": [], "entries_today": {}, "summary_posted": False, "checks_today": 0,
                   "day_start_equity": s["cash"] + sum(p["shares"] * last_px.get(t, p["entry_price"])
                                                       for t, p in s["positions"].items())})
         s["start_date"] = s["start_date"] or str(today)
         s["days"] += 1
 
+    s["checks_today"] = s.get("checks_today", 0) + 1
+    s["last_check"] = now.strftime("%H:%M")
     run_rows: list[dict] = []
     force = clock >= hm(cfg["force_close"])
+
+    # 診断ログ：各銘柄がどの条件で止まっているか（Actionsのログで確認できる）
+    diag = []
+    for t, df in hist.items():
+        sig = signals(df, today, cfg)
+        if sig is None:
+            diag.append(f"{t}:データ不足")
+            continue
+        flags = ("上昇" if sig["up"] else "下降") + ("/VWAP上" if sig["price"] > sig["vwap"] else "/VWAP下")
+        diag.append(f"{t}:{flags}{'/★買い' if sig['buy'] else ''}")
+    print(f"[{now:%H:%M}] 診断 " + "  ".join(diag))
 
     # 1. 保有銘柄の決済チェック
     for t in list(s["positions"]):
@@ -320,7 +333,7 @@ def summary_message(today, s: dict, equity: float, bench: pd.DataFrame | None, c
     lines.append(f"資産 {yen(equity)}　通算 {total_pct:+.2f}%（元手 {yen(s['initial_cash'])}）")
     if bench_pct is not None:
         lines.append(f"TOPIX ETF(1306) 本日 {bench_pct:+.2f}%")
-    lines.append(f"通算の決済 {len(all_closed)}件")
+    lines.append(f"通算の決済 {len(all_closed)}件　本日のチェック {s.get('checks_today', 0)}回（最終 {s.get('last_check', '-')}）")
     if sells:
         lines.append("\n*■ 取引一覧*")
         for r in sells:
