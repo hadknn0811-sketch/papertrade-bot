@@ -145,8 +145,8 @@
     "5020": 2,
     "7012": 1
   },
-  "summary_posted": false,
+  "summary_posted": true,
   "days": 11,
-  "checks_today": 56,
-  "last_check": "15:25"
+  "checks_today": 57,
+  "last_check": "15:30"
 }
