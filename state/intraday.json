@@ -1,6 +1,6 @@
 {
   "initial_cash": 1000000.0,
-  "cash": 496989.2311065675,
+  "cash": 173227.4311065675,
   "start_date": "2026-12-09",
   "date": "2026-12-24",
   "day_start_equity": 1000000.0,
@@ -15,6 +15,12 @@
       "shares": 100,
       "entry_price": 1954.4767499999998,
       "entry_time": "11:15",
+      "last_checked": "2026-12-24 11:30:00+09:00"
+    },
+    "9107": {
+      "shares": 100,
+      "entry_price": 3237.618,
+      "entry_time": "12:35",
       "last_checked": "2026-12-24 11:30:00+09:00"
     }
   },
@@ -102,16 +108,25 @@
       "shares": 100,
       "price": 1954.5,
       "reason": "ゴールデンクロス＋VWAP上（VWAP 1,948.3）"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "12:35",
+      "ticker": "9107",
+      "side": "BUY",
+      "shares": 100,
+      "price": 3237.6,
+      "reason": "ゴールデンクロス＋VWAP上（VWAP 3,228.3）"
     }
   ],
   "entries_today": {
-    "9107": 1,
+    "9107": 2,
     "4755": 1,
     "5020": 2,
     "7012": 1
   },
   "summary_posted": false,
   "days": 11,
-  "checks_today": 21,
-  "last_check": "12:30"
+  "checks_today": 22,
+  "last_check": "12:35"
 }
