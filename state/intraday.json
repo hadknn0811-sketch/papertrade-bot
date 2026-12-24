@@ -1,23 +1,10 @@
 {
   "initial_cash": 1000000.0,
-  "cash": 367830.0811065675,
+  "cash": 1000463.5939056398,
   "start_date": "2026-12-09",
   "date": "2026-12-24",
   "day_start_equity": 1000000.0,
-  "positions": {
-    "4755": {
-      "shares": 500,
-      "entry_price": 610.1048877868652,
-      "entry_time": "09:55",
-      "last_checked": "2026-12-24 14:45:00+09:00"
-    },
-    "9107": {
-      "shares": 100,
-      "entry_price": 3237.618,
-      "entry_time": "12:35",
-      "last_checked": "2026-12-24 14:45:00+09:00"
-    }
-  },
+  "positions": {},
   "trades_today": [
     {
       "date": "2026-12-24",
@@ -124,6 +111,32 @@
       "pnl": -845,
       "pnl_pct": -0.0043,
       "reason": "トレンド反転（短期EMAが長期EMAを下回った）"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:10",
+      "ticker": "4755",
+      "side": "SELL",
+      "shares": 500,
+      "price": 616.8,
+      "entry_time": "09:55",
+      "entry_price": 610.1,
+      "pnl": 3343,
+      "pnl_pct": 0.011,
+      "reason": "大引け前の手仕舞い"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "15:10",
+      "ticker": "9107",
+      "side": "SELL",
+      "shares": 100,
+      "price": 3242.4,
+      "entry_time": "12:35",
+      "entry_price": 3237.6,
+      "pnl": 476,
+      "pnl_pct": 0.0015,
+      "reason": "大引け前の手仕舞い"
     }
   ],
   "entries_today": {
@@ -134,6 +147,6 @@
   },
   "summary_posted": false,
   "days": 11,
-  "checks_today": 52,
-  "last_check": "15:05"
+  "checks_today": 53,
+  "last_check": "15:10"
 }
