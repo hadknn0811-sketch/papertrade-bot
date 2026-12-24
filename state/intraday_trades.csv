@@ -1,0 +1,4 @@
+date,time,ticker,side,shares,price,entry_time,entry_price,pnl,pnl_pct,reason
+2026-12-24,09:55,9107,BUY,100,3242.6,,,,,"ゴールデンクロス＋VWAP上（VWAP 3,227.1）"
+2026-12-24,09:55,4755,BUY,500,610.1,,,,,ゴールデンクロス＋VWAP上（VWAP 607.5）
+2026-12-24,09:55,5020,BUY,200,1219.1,,,,,"ゴールデンクロス＋VWAP上（VWAP 1,217.0）"
