@@ -1,14 +1,33 @@
 {
   "initial_cash": 1000000.0,
-  "cash": 1000463.5939056398,
+  "cash": 671499.1939056398,
   "start_date": "2026-12-09",
   "date": "2026-12-25",
   "day_start_equity": 1000463.5939056398,
-  "positions": {},
-  "trades_today": [],
-  "entries_today": {},
+  "positions": {
+    "7261": {
+      "shares": 300,
+      "entry_price": 1096.548,
+      "entry_time": "09:35",
+      "last_checked": "2026-12-25 09:15:00+09:00"
+    }
+  },
+  "trades_today": [
+    {
+      "date": "2026-12-25",
+      "time": "09:35",
+      "ticker": "7261",
+      "side": "BUY",
+      "shares": 300,
+      "price": 1096.5,
+      "reason": "ゴールデンクロス＋VWAP上（VWAP 1,095.8）"
+    }
+  ],
+  "entries_today": {
+    "7261": 1
+  },
   "summary_posted": false,
   "days": 12,
-  "checks_today": 4,
-  "last_check": "09:30"
+  "checks_today": 5,
+  "last_check": "09:35"
 }
