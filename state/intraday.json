@@ -1,27 +1,21 @@
 {
   "initial_cash": 1000000.0,
-  "cash": 114994.0939056399,
+  "cash": 370225.12657775905,
   "start_date": "2026-12-09",
   "date": "2026-12-25",
   "day_start_equity": 1000463.5939056398,
   "positions": {
-    "7182": {
-      "shares": 100,
-      "entry_price": 2826.91275,
-      "entry_time": "12:35",
-      "last_checked": "2026-12-25 12:40:00+09:00"
-    },
     "8306": {
       "shares": 100,
       "entry_price": 3049.524,
       "entry_time": "12:35",
-      "last_checked": "2026-12-25 12:40:00+09:00"
+      "last_checked": "2026-12-25 12:45:00+09:00"
     },
-    "8316": {
-      "shares": 100,
-      "entry_price": 2958.4784999999997,
-      "entry_time": "12:35",
-      "last_checked": "2026-12-25 12:40:00+09:00"
+    "4689": {
+      "shares": 600,
+      "entry_price": 535.4676122131348,
+      "entry_time": "13:05",
+      "last_checked": "2026-12-25 12:45:00+09:00"
     }
   },
   "trades_today": [
@@ -73,16 +67,52 @@
       "shares": 100,
       "price": 2958.5,
       "reason": "ゴールデンクロス＋VWAP上（VWAP 2,948.1）"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "13:05",
+      "ticker": "7182",
+      "side": "SELL",
+      "shares": 100,
+      "price": 2814.6,
+      "entry_time": "12:35",
+      "entry_price": 2826.9,
+      "pnl": -1232,
+      "pnl_pct": -0.0044,
+      "reason": "トレンド反転（短期EMAが長期EMAを下回った）"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "13:05",
+      "ticker": "8316",
+      "side": "SELL",
+      "shares": 100,
+      "price": 2950.5,
+      "entry_time": "12:35",
+      "entry_price": 2958.5,
+      "pnl": -795,
+      "pnl_pct": -0.0027,
+      "reason": "トレンド反転（短期EMAが長期EMAを下回った）"
+    },
+    {
+      "date": "2026-12-25",
+      "time": "13:05",
+      "ticker": "4689",
+      "side": "BUY",
+      "shares": 600,
+      "price": 535.5,
+      "reason": "ゴールデンクロス＋VWAP上（VWAP 535.2）"
     }
   ],
   "entries_today": {
     "7261": 1,
     "7182": 1,
     "8306": 1,
-    "8316": 1
+    "8316": 1,
+    "4689": 1
   },
   "summary_posted": false,
   "days": 12,
-  "checks_today": 35,
-  "last_check": "13:00"
+  "checks_today": 36,
+  "last_check": "13:05"
 }
