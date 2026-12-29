@@ -55,8 +55,8 @@
     "9501": 1,
     "7261": 1
   },
-  "summary_posted": false,
+  "summary_posted": true,
   "days": 14,
-  "checks_today": 36,
-  "last_check": "15:25"
+  "checks_today": 37,
+  "last_check": "15:30"
 }
