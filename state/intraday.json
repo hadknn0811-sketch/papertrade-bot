@@ -9,7 +9,7 @@
       "shares": 600,
       "entry_price": 485.74275,
       "entry_time": "12:35",
-      "last_checked": "2026-12-29 14:00:00+09:00"
+      "last_checked": "2026-12-29 14:05:00+09:00"
     }
   },
   "trades_today": [
@@ -51,6 +51,6 @@
   },
   "summary_posted": false,
   "days": 14,
-  "checks_today": 23,
-  "last_check": "14:20"
+  "checks_today": 24,
+  "last_check": "14:25"
 }
