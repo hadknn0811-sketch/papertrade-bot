@@ -1,17 +1,10 @@
 {
   "initial_cash": 1000000.0,
-  "cash": 738124.4457249762,
+  "cash": 990198.3457249763,
   "start_date": "2026-12-09",
   "date": "2026-12-30",
   "day_start_equity": 994130.1707249761,
-  "positions": {
-    "5020": {
-      "shares": 200,
-      "entry_price": 1262.13075,
-      "entry_time": "14:20",
-      "last_checked": "2026-12-30 14:45:00+09:00"
-    }
-  },
+  "positions": {},
   "trades_today": [
     {
       "date": "2026-12-30",
@@ -109,6 +102,19 @@
       "pnl": -398,
       "pnl_pct": -0.002,
       "reason": "トレンド反転（短期EMAが長期EMAを下回った）"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:10",
+      "ticker": "5020",
+      "side": "SELL",
+      "shares": 200,
+      "price": 1260.4,
+      "entry_time": "14:20",
+      "entry_price": 1262.1,
+      "pnl": -352,
+      "pnl_pct": -0.0014,
+      "reason": "大引け前の手仕舞い"
     }
   ],
   "entries_today": {
@@ -120,6 +126,6 @@
   },
   "summary_posted": false,
   "days": 15,
-  "checks_today": 43,
-  "last_check": "15:05"
+  "checks_today": 44,
+  "last_check": "15:10"
 }
