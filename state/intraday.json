@@ -1,6 +1,6 @@
 {
   "initial_cash": 1000000.0,
-  "cash": 300243.49572497624,
+  "cash": 539873.6207249763,
   "start_date": "2026-12-09",
   "date": "2026-12-30",
   "day_start_equity": 994130.1707249761,
@@ -9,19 +9,13 @@
       "shares": 100,
       "entry_price": 1986.49275,
       "entry_time": "14:00",
-      "last_checked": "2026-12-30 14:10:00+09:00"
+      "last_checked": "2026-12-30 14:15:00+09:00"
     },
     "5020": {
       "shares": 200,
       "entry_price": 1262.13075,
       "entry_time": "14:20",
-      "last_checked": "2026-12-30 14:10:00+09:00"
-    },
-    "8001": {
-      "shares": 100,
-      "entry_price": 2404.2014999999997,
-      "entry_time": "14:20",
-      "last_checked": "2026-12-30 14:10:00+09:00"
+      "last_checked": "2026-12-30 14:15:00+09:00"
     }
   },
   "trades_today": [
@@ -95,6 +89,19 @@
       "shares": 100,
       "price": 2404.2,
       "reason": "ゴールデンクロス＋VWAP上（VWAP 2,401.3）"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:35",
+      "ticker": "8001",
+      "side": "SELL",
+      "shares": 100,
+      "price": 2396.3,
+      "entry_time": "14:20",
+      "entry_price": 2404.2,
+      "pnl": -790,
+      "pnl_pct": -0.0033,
+      "reason": "トレンド反転（短期EMAが長期EMAを下回った）"
     }
   ],
   "entries_today": {
@@ -106,6 +113,6 @@
   },
   "summary_posted": false,
   "days": 15,
-  "checks_today": 36,
-  "last_check": "14:30"
+  "checks_today": 37,
+  "last_check": "14:35"
 }
