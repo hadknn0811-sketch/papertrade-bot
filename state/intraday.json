@@ -9,7 +9,7 @@
       "shares": 100,
       "entry_price": 1986.49275,
       "entry_time": "14:00",
-      "last_checked": "2026-12-30 14:25:00+09:00"
+      "last_checked": "2026-12-30 14:30:00+09:00"
     },
     "5020": {
       "shares": 200,
@@ -113,6 +113,6 @@
   },
   "summary_posted": false,
   "days": 15,
-  "checks_today": 39,
-  "last_check": "14:45"
+  "checks_today": 40,
+  "last_check": "14:50"
 }
